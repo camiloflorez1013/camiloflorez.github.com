@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portada del Futuro 2031</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: un diario serio del futuro, sobrio y con aire; la herramienta no compite con el contenido.
+   IDEA: la portada de un periódico impreso de 2031 sobre el escritorio del taller.
+   PICTURE: la propia hoja de diario editable, con una foto ilustrada de un barrio conectado.
+   COLOUR and TYPE: papel blanco, tinta negra, azul de llama de gas como único acento; Playfair Display para cabecera y titulares, Source Serif 4 para el texto, Inter para los controles.
+   LAYOUT: barra de control arriba, hoja centrada; panel de datos al lado en pantallas anchas, debajo en móviles. */
+:root{color-scheme:light dark;--desk:light-dark(#d6dbe2,#12161c);--bar:light-dark(#ffffff,#1b2129);--ui:light-dark(#1a1f26,#e7ebf0);--mut:light-dark(#5b6573,#9aa5b3);--line:light-dark(#c9cfd8,#2d3640);--paper:#fbfbf9;--ink:#141414;--grey:#5a5a5a;--rule:#1d1d1d;--flame:#1557d0;--flame2:light-dark(#1557d0,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ui);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px max(3vw,14px)}
+.bar h1{font:900 19px/1.1 "Playfair Display",serif;margin:0;letter-spacing:-.01em}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--ui);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--flame2);border-color:var(--flame2);color:light-dark(#fff,#0d1520);font-weight:600}
+.chip:focus-visible,.btn:focus-visible,.f:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bar);color:var(--ui);cursor:pointer}
+.sp{flex:1}
+.st{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.st i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
+.st.ok i{background:#1aa35a}.st.warn i{background:#e19b00}.st.err i{background:#d23b3b}
+.timer{font:600 16px Inter;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.timer.low{color:#d23b3b}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1340px;margin:0 auto;padding:24px max(3vw,14px) 60px}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--paper);color:var(--ink);padding:clamp(18px,3.4vw,44px);box-shadow:0 1px 0 #0001,0 18px 40px -18px #0006;font-family:"Source Serif 4",Georgia,serif}
+.f{width:100%;border:1px dashed transparent;background:transparent;color:inherit;font:inherit;resize:none;padding:2px 4px;border-radius:3px;overflow:hidden;line-height:inherit}
+.f:hover{border-color:#bfc6d0}.f:focus{border-color:var(--flame);background:#eef4ff;outline:none}
+.f::placeholder{color:#9a9a9a;font-style:italic}
+.f[readonly]{cursor:default}.f[readonly]:hover{border-color:transparent}
+.mast{text-align:center;border-bottom:4px double var(--rule);padding-bottom:8px}
+.mast .f.name{font:900 clamp(32px,6vw,62px)/1 "Playfair Display",serif;text-align:center;letter-spacing:-.02em}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding:6px 0;font:13px Inter,sans-serif;color:var(--grey)}
+.dateline .f{font:13px Inter,sans-serif;text-align:center}
+.dateline span:first-child{text-align:left}.dateline span:last-child{text-align:right}
+@media(max-width:600px){.dateline{grid-template-columns:1fr}.dateline span{text-align:center!important}}
+.ante{font:600 14px Inter,sans-serif;color:var(--flame);margin-top:18px}
+.head{font:900 clamp(30px,4.6vw,50px)/1.05 "Playfair Display",serif;letter-spacing:-.015em;margin-top:2px;text-wrap:balance}
+.dek{font:400 clamp(17px,1.9vw,21px)/1.35 "Source Serif 4",serif;color:#333;margin-top:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;margin-top:20px;border-top:1px solid var(--rule);padding-top:18px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.body{font:17px/1.6 "Source Serif 4",serif}
+.photo{margin:0}.photo svg{width:100%;height:auto;display:block;background:#dfe7ef}
+.photo .f{font:italic 13px/1.4 "Source Serif 4",serif;color:var(--grey);margin-top:4px}
+.lbl{font:600 12px Inter,sans-serif;color:var(--grey);margin:18px 0 6px}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--rule)}
+.met{padding:12px 12px 10px;border-inline-start:1px solid #ccc}.met:first-child{border:0}
+.met .v{font:900 clamp(26px,3.2vw,38px)/1 "Playfair Display",serif;color:var(--flame)}
+.met .l{font:13px/1.35 Inter,sans-serif;color:#333;margin-top:4px}
+@media(max-width:600px){.mets{grid-template-columns:1fr}.met{border-inline-start:0;border-top:1px solid #ccc}}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px;border-top:3px solid var(--rule);padding-top:14px}
+@media(max-width:720px){.quotes{grid-template-columns:1fr}}
+.q h3{font:600 12px Inter,sans-serif;color:var(--grey);margin:0 0 4px}
+.q .f.t{font:italic 18px/1.4 "Source Serif 4",serif}
+.q .f.t::before{content:none}
+.q .f.a{font:600 13px Inter,sans-serif;color:#333}
+.keys{margin-top:22px;background:#f0f3f7;padding:14px 16px;border-inline-start:4px solid var(--flame)}
+.keys h3{font:900 20px "Playfair Display",serif;margin:0 0 6px}
+.keys ol{margin:0;padding-inline-start:22px;font:16px/1.5 "Source Serif 4",serif}
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--bar);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font:900 19px/1.2 "Playfair Display",serif;margin:0 0 6px}
+.card p{margin:6px 0;font-size:14px}
+.stat{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.stat b{font:700 18px Inter;color:var(--flame2);white-space:nowrap;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:12px;color:var(--mut)}
+.task{background:var(--flame2);color:light-dark(#fff,#0d1520);border:0}
+.task p{font-size:15px}
+.view[hidden]{display:none}
+.route{grid-column:1/-1}
+.dest{background:var(--paper);color:var(--ink);padding:18px 22px;border-inline-start:6px solid var(--flame);font-family:"Source Serif 4",serif}
+.dest small{font:600 12px Inter,sans-serif;color:var(--grey)}
+.dest div{font:900 clamp(22px,3vw,32px)/1.1 "Playfair Display",serif;margin-top:2px}
+.scroll{overflow-x:auto;margin-top:16px}
+table.rt{border-collapse:separate;border-spacing:6px;min-width:900px;width:100%}
+.rt th{font:600 13px Inter;text-align:left;color:var(--mut);padding:4px}
+.rt th.yr{font:900 22px "Playfair Display",serif;color:var(--ui)}
+.rt th.row{width:150px;color:var(--ui);font-size:14px;vertical-align:top;padding-top:10px}
+.rt th.row span{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.rt td{background:var(--paper);color:var(--ink);border-radius:6px;vertical-align:top;padding:4px}
+.rt td .f{font:14px/1.45 Inter,sans-serif;min-height:88px}
+.dec{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+@media(max-width:800px){.dec{grid-template-columns:1fr}}
+.dec>div{background:var(--paper);color:var(--ink);border-radius:8px;padding:12px}
+.dec>div:first-child{border:3px solid var(--flame)}
+.dec h3{font:600 13px Inter;margin:0 0 4px;color:var(--grey)}
+.dec .f{font:15px/1.45 Inter,sans-serif;min-height:60px}
+.gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.gal{grid-template-columns:1fr}}
+.mini{background:var(--paper);color:var(--ink);padding:18px;font-family:"Source Serif 4",serif;cursor:pointer;border:0;text-align:left;box-shadow:0 12px 30px -16px #0007}
+.mini .tag{font:600 12px Inter;color:var(--flame)}
+.mini .nm{font:900 18px "Playfair Display",serif;border-bottom:3px double #222;padding-bottom:4px;margin:4px 0 10px;text-align:center}
+.mini .hd{font:900 24px/1.1 "Playfair Display",serif;text-wrap:balance}
+.mini .dk{font-size:15px;color:#333;margin-top:6px}
+.mini .mm{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;border-top:1px solid #222;padding-top:8px}
+.mini .mm div{flex:1 1 30%;font:12px/1.3 Inter;color:#333}.mini .mm b{display:block;font:900 22px "Playfair Display",serif;color:var(--flame)}
+.mini .dc{margin-top:12px;background:#eef3fa;padding:8px 10px;font:13px/1.4 Inter}
+.mini .dc b{display:block;font-size:11px;color:var(--grey)}
+.empty{color:#999;font-style:italic}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Portada del Futuro · 2031</h1>
+  <div class="grp" id="teams" role="group" aria-label="Equipo"></div>
+  <div class="grp" id="tabs" role="group" aria-label="Vista">
+    <button class="chip" data-v="portada" aria-pressed="true">1 · Portada</button>
+    <button class="chip" data-v="ruta" aria-pressed="false">2 · Ruta de regreso</button>
+    <button class="chip" data-v="galeria" aria-pressed="false">3 · Galería</button>
+  </div>
+  <span class="sp"></span>
+  <span class="timer" id="tm" aria-live="polite">20:00</span>
+  <button class="btn" id="tmb">Iniciar</button>
+  <button class="btn" id="tmr" aria-label="Reiniciar reloj">↺</button>
+  <button class="btn" id="cp">Copiar texto</button>
+  <span class="st" id="st"><i></i><span>Conectando…</span></span>
+</header>
+
+<main>
+  <section class="view" id="v-portada">
+    <article class="paper">
+      <div class="mast"><textarea class="f name" data-k="diario" rows="1" placeholder="El Diario del Mañana"></textarea></div>
+      <div class="dateline">
+        <span>Lima, Perú</span>
+        <textarea class="f" data-k="fecha" rows="1" placeholder="Lunes, 3 de marzo de 2031"></textarea>
+        <span>Edición especial · Energía y bien-estar</span>
+      </div>
+      <textarea class="f ante" data-k="ante" rows="1" placeholder="Antetítulo · ej.: Pobreza energética"></textarea>
+      <textarea class="f head" data-k="titular" rows="2" placeholder="Titular: ¿qué logró la empresa y para quién?"></textarea>
+      <textarea class="f dek" data-k="bajada" rows="2" placeholder="Bajada: en una o dos frases, cómo lo hizo y por qué fue un buen negocio."></textarea>
+      <div class="cols">
+        <div>
+          <textarea class="f body" data-k="cuerpo" rows="7" placeholder="Primer párrafo de la noticia. Cuenten qué cambió en la vida de los hogares, qué cambió en la empresa y qué hicieron diferente desde 2027: oferta, canales, condiciones de vinculación, financiamiento, alianzas."></textarea>
+          <div class="lbl">Las cifras de 2031</div>
+          <div class="mets">
+            <div class="met"><textarea class="f v" data-k="m1v" rows="1" placeholder="00 %"></textarea><textarea class="f l" data-k="m1l" rows="2" placeholder="Indicador del IMPE que bajó (línea base 2025 al lado)"></textarea></div>
+            <div class="met"><textarea class="f v" data-k="m2v" rows="1" placeholder="000 mil"></textarea><textarea class="f l" data-k="m2l" rows="2" placeholder="Hogares, clientes o conexiones nuevas"></textarea></div>
+            <div class="met"><textarea class="f v" data-k="m3v" rows="1" placeholder="×0"></textarea><textarea class="f l" data-k="m3l" rows="2" placeholder="Resultado de negocio: ingresos, cartera, consumo"></textarea></div>
+          </div>
+        </div>
+        <figure class="photo">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Ilustración: barrio con viviendas conectadas a la red de gas al amanecer">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3ee"/><stop offset="1" stop-color="#f4e7cf"/></linearGradient>
+            <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b3fa8"/><stop offset="1" stop-color="#5fa2ff"/></linearGradient></defs>
+            <rect width="400" height="260" fill="url(#sky)"/>
+            <circle cx="318" cy="74" r="34" fill="#f6c35a" opacity=".85"/>
+            <path d="M0 150 L70 118 L140 140 L220 104 L300 132 L400 112 L400 190 L0 190Z" fill="#9db0a0" opacity=".6"/>
+            <g id="hs">
+              <rect x="0" y="0" width="58" height="46" fill="#f2efe8"/><rect x="0" y="0" width="58" height="46" fill="none" stroke="#2a2a2a" stroke-width="1.5"/>
+              <path d="M-6 0 L29 -24 L64 0Z" fill="#b5543c"/><rect x="21" y="20" width="16" height="26" fill="#384655"/>
+              <rect x="6" y="10" width="11" height="10" fill="#ffd77a" stroke="#2a2a2a"/><rect x="41" y="10" width="11" height="10" fill="#ffd77a" stroke="#2a2a2a"/>
+            </g>
+            <use href="#hs" x="34" y="150"/><use href="#hs" x="122" y="142"/><use href="#hs" x="210" y="150"/><use href="#hs" x="298" y="144"/>
+            <rect x="0" y="196" width="400" height="64" fill="#7d6a58"/>
+            <rect x="0" y="222" width="400" height="9" fill="#f0b400"/><rect x="0" y="222" width="400" height="2" fill="#a77b00"/>
+            <g stroke="#f0b400" stroke-width="5"><line x1="63" y1="226" x2="63" y2="196"/><line x1="151" y1="226" x2="151" y2="188"/><line x1="239" y1="226" x2="239" y2="196"/><line x1="327" y1="226" x2="327" y2="190"/></g>
+            <path d="M200 40 C 184 62, 188 78, 200 86 C 212 78, 216 62, 200 40Z" fill="url(#fl)"/>
+            <path d="M200 58 C 193 70, 195 78, 200 82 C 205 78, 207 70, 200 58Z" fill="#cfe2ff"/>
+          </svg>
+          <textarea class="f" data-k="pie" rows="2" placeholder="Pie de foto: ¿quién aparece y qué está haciendo distinto en 2031?"></textarea>
+        </figure>
+      </div>
+      <div class="quotes">
+        <div class="q"><h3>La voz del hogar</h3><textarea class="f t" data-k="q1" rows="3" placeholder="“Cita de una clienta o cliente: qué cambió en su día a día.”"></textarea><textarea class="f a" data-k="q1a" rows="1" placeholder="Nombre ficticio, rol, barrio"></textarea></div>
+        <div class="q"><h3>La empresa</h3><textarea class="f t" data-k="q2" rows="3" placeholder="“Cita de la gerencia: por qué fue una apuesta de negocio.”"></textarea><textarea class="f a" data-k="q2a" rows="1" placeholder="Cargo en Promigas Perú"></textarea></div>
+        <div class="q"><h3>El financiador</h3><textarea class="f t" data-k="q3" rows="3" placeholder="“Cita de BID Invest: qué impacto e inversión hizo posible.”"></textarea><textarea class="f a" data-k="q3a" rows="1" placeholder="Cargo en BID Invest"></textarea></div>
+      </div>
+      <div class="keys">
+        <h3>Así lo lograron</h3>
+        <ol>
+          <li><textarea class="f" data-k="k1" rows="1" placeholder="Primera decisión clave"></textarea></li>
+          <li><textarea class="f" data-k="k2" rows="1" placeholder="Segunda decisión clave"></textarea></li>
+          <li><textarea class="f" data-k="k3" rows="1" placeholder="Tercera decisión clave"></textarea></li>
+        </ol>
+      </div>
+    </article>
+  </section>
+
+  <section class="view route" id="v-ruta" hidden>
+    <div class="dest"><small>Destino 2031 · titular de su portada</small><div id="dh"></div></div>
+    <div class="scroll"><table class="rt" id="rt"></table></div>
+    <div class="dec">
+      <div><h3>La decisión de 2027 que hace posible todo lo demás</h3><textarea class="f" data-k="decision" rows="3" placeholder="Una sola decisión, concreta, que se pueda tomar el próximo año."></textarea></div>
+      <div><h3>Quién la lidera</h3><textarea class="f" data-k="lider" rows="3" placeholder="Área o cargo responsable"></textarea></div>
+      <div><h3>Primer paso (primer trimestre de 2027)</h3><textarea class="f" data-k="paso" rows="3" placeholder="Qué se hace en los primeros 90 días"></textarea></div>
+    </div>
+  </section>
+
+  <section class="view gal" id="v-galeria" hidden></section>
+
+  <aside id="side"></aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const TEAMS=[
+ {id:"indigenas",n:"Pueblos indígenas",reto:"Equipamiento de la vivienda",
+  st:[["60,1 %","incidencia de pobreza energética en la población quechua"],["77,6 %","incidencia en la población indígena amazónica"],["45,4 %","de la población indígena urbana: casi el doble que la no indígena"],["71,3 %","nacional: no tiene lavadora · 42,5 % no tiene refrigeradora"]]},
+ {id:"mujeres",n:"Mujeres y carga doméstica",reto:"Tiempo dedicado a las tareas del hogar",
+  st:[["14,5 M","de personas viven en hogares con alta carga doméstica"],["8 de 10","personas dedicadas a los quehaceres del hogar son mujeres"],["22,8 %","nacional: cocina con leña, carbón o bosta"],["71,3 %","nacional: no tiene lavadora"]]},
+ {id:"discapacidad",n:"Hogares con personas con discapacidad",reto:"Conectividad y dispositivos digitales",
+  st:[["41,0 %","incidencia en hogares con personas con discapacidad, frente a 37,4 % en el resto"],["62,1 %","nacional: no tiene computador o tablet"],["40,4 %","nacional: sin internet fijo ni plan pospago"],["35,5 %","nacional: privación en calidad del servicio eléctrico"]]}
+];
+const COMMON=[["38,0 %","pobreza energética en el Perú (12,5 millones de personas)"],["2,9 %","entre quienes cocinan con gas natural, frente a 45,9 %"],["7,6 %","en zonas con cobertura de Promigas, frente a 56,7 % en el resto"]];
+const ROWS=[["dist","Distribución","red, cobertura, calidad"],["com","Comercialización","oferta, canales, vinculación, comunicación"],["inv","Inversión","CapEx, financiamiento, BID Invest"],["hab","Habilitadores","regulación, aliados, Estado"]];
+const YEARS=["2030","2029","2028","2027"];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let team=TEAMS[0].id, view="portada", db=null, ro=false;
+const cache={}, exists={}, pend={}, busy={}, tmo={};
+TEAMS.forEach(t=>cache[t.id]={});
+
+/* tabla de ruta */
+$("#rt").innerHTML="<thead><tr><th></th>"+YEARS.map(y=>`<th class="yr">${y}</th>`).join("")+"</tr></thead><tbody>"+
+ ROWS.map(([k,n,d])=>`<tr><th class="row">${n}<span>${d}</span></th>`+YEARS.map(y=>`<td><textarea class="f" data-k="r_${k}_${y}" rows="4" placeholder="${y==="2030"?"¿Qué tenía que estar funcionando un año antes?":y==="2027"?"¿Qué se decide o arranca?":"Hito o decisión"}"></textarea></td>`).join("")+"</tr>").join("")+"</tbody>";
+
+/* controles de equipo */
+$("#teams").innerHTML=TEAMS.map(t=>`<button class="chip" data-t="${t.id}" aria-pressed="${t.id===team}">${t.n.split(" ")[0]==="Hogares"?"Discapacidad":t.n.split(" ")[0]==="Pueblos"?"Indígenas":"Mujeres"}</button>`).join("");
+try{const s=localStorage.getItem("pf_team");if(s&&TEAMS.some(t=>t.id===s))team=s}catch(e){}
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grow=el=>{el.style.height="auto";el.style.height=el.scrollHeight+"px"};
+const fields=()=>$$("[data-k]");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)}
+function status(c,m){const s=$("#st");s.className="st "+c;s.lastElementChild.textContent=m}
+
+function side(){
+  const t=TEAMS.find(x=>x.id===team);
+  $("#side").innerHTML=`<div class="card task"><h2>Su consigna</h2><p>Es 2031. La pobreza energética de <b>${esc(t.n.toLowerCase())}</b> en la zona de influencia de la empresa se redujo a la mitad, y además fue un buen negocio.</p><p>Escriban la noticia de portada. Después, en la pestaña 2, reconstruyan hacia atrás cómo se llegó ahí.</p></div>
+  <div class="card"><h2>${esc(t.n)}</h2><p>Reto principal: <b>${esc(t.reto)}</b></p>${t.st.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <div class="card"><h2>Contexto nacional</h2>${COMMON.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join("")}<p class="src">Fuente: IMPE Perú 2025 (Promigas), ENAHO 2025 y registros administrativos. Línea base 2025.</p></div>`;
+}
+function fill(){
+  const d=cache[team];
+  fields().forEach(el=>{if(el===document.activeElement)return;const v=d[el.dataset.k]??"";if(el.value!==v)el.value=v;el.readOnly=ro;grow(el)});
+  $("#dh").textContent=d.titular||"Aún sin titular: escríbanlo en la pestaña 1.";
+  $("#dh").classList.toggle("empty",!d.titular);
+}
+function gallery(){
+  const g=$("#v-galeria");g.textContent="";
+  TEAMS.forEach(t=>{
+    const d=cache[t.id],b=document.createElement("button");b.className="mini";b.dataset.go=t.id;
+    const mk=(cls,txt,ph)=>{const e=document.createElement("div");e.className=cls+(txt?"":" empty");e.textContent=txt||ph;return e};
+    b.append(mk("tag",t.n),mk("nm",d.diario||"El Diario del Mañana"),mk("hd",d.titular,"Sin titular todavía"),mk("dk",d.bajada,""));
+    const mm=document.createElement("div");mm.className="mm";
+    [1,2,3].forEach(i=>{if(!d["m"+i+"v"]&&!d["m"+i+"l"])return;const x=document.createElement("div"),bb=document.createElement("b");bb.textContent=d["m"+i+"v"]||"";x.append(bb,document.createTextNode(d["m"+i+"l"]||""));mm.append(x)});
+    if(mm.childElementCount)b.append(mm);
+    const dc=document.createElement("div");dc.className="dc";const h=document.createElement("b");h.textContent="Decisión 2027";dc.append(h,document.createTextNode(d.decision||"Pendiente"));b.append(dc);
+    g.append(b);
+  });
+}
+function render(){
+  $$("#teams .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===team));
+  $$("#tabs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+  ["portada","ruta","galeria"].forEach(v=>$("#v-"+v).hidden=v!==view);
+  $("#side").hidden=view==="galeria";
+  side();fill();if(view==="galeria")gallery();
+}
+
+/* guardado */
+function saveLocal(){try{localStorage.setItem("pf_"+team,JSON.stringify(cache[team]))}catch(e){}}
+function queue(t,k,v){
+  cache[t]={...cache[t],[k]:v};
+  if(!db){saveLocal();return}
+  (pend[t]||(pend[t]={}))[k]=v;status("warn","Guardando…");
+  clearTimeout(tmo[t]);tmo[t]=setTimeout(()=>flush(t),600);
+}
+async function flush(t){
+  if(busy[t]||!pend[t])return;
+  const patch=pend[t];pend[t]=null;busy[t]=true;
+  try{
+    const ref=db.doc("equipos/"+t);
+    if(exists[t])await ref.update(patch);else{await ref.set({...cache[t],...patch});exists[t]=true}
+    status("ok","En vivo · guardado");
+  }catch(e){
+    if(e&&e.code==="invalid_argument"){ro=true;status("err","Solo lectura: no tiene permiso para editar");fill()}
+    else if(e&&e.code==="unavailable"){pend[t]={...patch,...(pend[t]||{})};setTimeout(()=>{busy[t]=false;flush(t)},800+Math.random()*800);return}
+    else status("err","No se pudo guardar. Reintente en un momento.");
+  }
+  busy[t]=false;if(pend[t])flush(t);
+}
+
+document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.k||ro)return;grow(el);queue(team,el.dataset.k,el.value);if(el.dataset.k==="titular"){$("#dh").textContent=el.value}});
+document.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.k)setTimeout(fill,0)});
+$("#teams").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;team=b.dataset.t;try{localStorage.setItem("pf_team",team)}catch(_){}render()});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;view=b.dataset.v;render();window.scrollTo({top:0})});
+$("#v-galeria").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;team=b.dataset.go;view="portada";render();window.scrollTo({top:0})});
+window.addEventListener("resize",()=>fields().forEach(grow));
+
+/* copiar texto */
+$("#cp").addEventListener("click",async()=>{
+  const t=TEAMS.find(x=>x.id===team),d=cache[team],L=[];
+  L.push(`PORTADA DEL FUTURO 2031 · ${t.n.toUpperCase()}`,`${d.diario||""} · ${d.fecha||""}`,"",d.ante||"",`TITULAR: ${d.titular||""}`,`BAJADA: ${d.bajada||""}`,"",d.cuerpo||"","");
+  [1,2,3].forEach(i=>L.push(`Cifra ${i}: ${d["m"+i+"v"]||""} · ${d["m"+i+"l"]||""}`));
+  L.push("",`Hogar: ${d.q1||""} (${d.q1a||""})`,`Empresa: ${d.q2||""} (${d.q2a||""})`,`Financiador: ${d.q3||""} (${d.q3a||""})`,"","Así lo lograron:",`1. ${d.k1||""}`,`2. ${d.k2||""}`,`3. ${d.k3||""}`,"","RUTA DE REGRESO");
+  ROWS.forEach(([k,n])=>{L.push(n.toUpperCase());YEARS.forEach(y=>L.push(`  ${y}: ${d[`r_${k}_${y}`]||""}`))});
+  L.push("",`Decisión 2027: ${d.decision||""}`,`Lidera: ${d.lider||""}`,`Primer paso: ${d.paso||""}`);
+  try{await navigator.clipboard.writeText(L.join("\n"));toast("Texto copiado: péguelo en su documento")}catch(_){toast("El navegador no permitió copiar")}
+});
+
+/* reloj */
+let left=1200,run=null;
+const tick=()=>{$("#tm").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("#tm").classList.toggle("low",left<=120)};
+$("#tmb").addEventListener("click",()=>{if(run){clearInterval(run);run=null;$("#tmb").textContent="Seguir"}else{run=setInterval(()=>{left=Math.max(0,left-1);tick();if(!left){clearInterval(run);run=null;$("#tmb").textContent="Iniciar";toast("¡Tiempo!")}},1000);$("#tmb").textContent="Pausar"}});
+$("#tmr").addEventListener("click",()=>{clearInterval(run);run=null;left=view==="ruta"?1800:1200;tick();$("#tmb").textContent="Iniciar"});
+
+/* arranque */
+TEAMS.forEach(t=>{try{const s=localStorage.getItem("pf_"+t.id);if(s)cache[t.id]=JSON.parse(s)||{}}catch(e){}});
+render();tick();
+const timer=setTimeout(()=>{if(!db)status("warn","Modo local: los cambios se guardan solo en este navegador")},10000);
+(async()=>{
+  let x=null;try{x=window.claude&&await window.claude.use("db")}catch(e){}
+  if(!x){clearTimeout(timer);status("warn","Modo local: los cambios se guardan solo en este navegador");return}
+  db=x;status("warn","Conectando…");
+  let first=0;
+  TEAMS.forEach(t=>{
+    db.doc("equipos/"+t.id).onSnapshot(s=>{
+      exists[t.id]=s.exists;
+      const mine=pend[t.id]||{};
+      cache[t.id]={...(s.exists?s.data():{}),...mine};
+      if(!s.metadata.fromCache&&++first>=1){clearTimeout(timer);if(!ro&&!busy[t.id])status("ok","En vivo · guardado")}
+      if(t.id===team)fill();
+      if(view==="galeria")gallery();
+    },e=>{status("err","Se perdió la conexión compartida. Recargue la página.")});
+  });
+})();
+}
+</script>
+</body>
+</html>
